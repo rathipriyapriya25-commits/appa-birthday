@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday, Appa ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ======================================================
+   COLOR PALETTE — edit these to change the whole site's mood
+   ====================================================== */
+:root{
+  --lavender:#cdbbe4;
+  --lavender-light:#efe6f8;
+  --peach:#f6c9a0;
+  --peach-light:#fdebd9;
+  --blush:#f3c4cf;
+  --cream:#fdf8f4;
+  --ink:#473b55;
+  --ink-soft:#8d7d9c;
+  --rose:#e8a3b3;
+  --gold:#f0c869;
+  --card:#fffdfb;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+}
+body{
+  font-family:'Poppins', sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+.page{
+  position:relative;
+  min-height:100vh;
+  width:100%;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:5rem 1.5rem;
+  overflow:hidden;
+}
+h1,h2,h3{ font-family:'Pacifico', cursive; font-weight:400; }
+.eyebrow{
+  font-size:12px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--rose);
+  margin-bottom:14px;
+}
+.page-title{
+  font-size:clamp(34px, 7vw, 64px);
+  color:var(--ink);
+  text-align:center;
+  text-shadow:0 2px 10px rgba(0,0,0,0.06);
+}
+.page-sub{
+  margin-top:10px;
+  font-size:15px;
+  color:var(--ink-soft);
+  text-align:center;
+}
+.btn{
+  font-family:'Poppins', sans-serif;
+  font-weight:600;
+  font-size:15px;
+  color:#fff;
+  background:linear-gradient(135deg, var(--rose), var(--peach));
+  border:none;
+  padding:14px 32px;
+  border-radius:40px;
+  cursor:pointer;
+  margin-top:2.2rem;
+  box-shadow:0 10px 24px rgba(230,160,170,0.4);
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn:hover{ transform:translateY(-3px) scale(1.03); box-shadow:0 14px 30px rgba(230,160,170,0.5); }
+
+/* ======================================================
+   FLOATING HEARTS BACKGROUND (global, all pages)
+   ====================================================== */
+.hearts-bg{
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+.floaty-heart{
+  position:absolute;
+  bottom:-40px;
+  font-size:18px;
+  opacity:0.55;
+  animation:floatUp linear forwards;
+}
+@keyframes floatUp{
+  0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+  10%{ opacity:0.6; }
+  100%{ transform:translateY(-110vh) rotate(25deg); opacity:0; }
+}
+
+/* animated gradient backdrop shifting behind every page */
+.page::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(120deg, var(--lavender-light), var(--peach-light), var(--blush));
+  background-size:200% 200%;
+  animation:gradientShift 14s ease infinite;
+}
+@keyframes gradientShift{
+  0%{ background-position:0% 50%; }
+  50%{ background-position:100% 50%; }
+  100%{ background-position:0% 50%; }
+}
+.page > *{ position:relative; z-index:2; }
+
+/* ======================================================
+   SIDE DOT NAVIGATION
+   ====================================================== */
+.dot-nav{
+  position:fixed;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:60;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.dot-nav button{
+  width:10px; height:10px;
+  border-radius:50%;
+  border:2px solid var(--rose);
+  background:transparent;
+  cursor:pointer;
+  padding:0;
+  transition:background 0.25s ease, transform 0.25s ease;
+}
+.dot-nav button.active{ background:var(--rose); transform:scale(1.3); }
+@media (max-width:680px){ .dot-nav{ right:8px; } }
+
+/* ======================================================
+   MUSIC TOGGLE BUTTON
+   ====================================================== */
+.music-btn{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:60;
+  width:54px; height:54px;
+  border-radius:50%;
+  border:none;
+  background:var(--card);
+  box-shadow:0 8px 20px rgba(150,120,160,0.3);
+  font-size:22px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform 0.25s ease;
+}
+.music-btn:hover{ transform:scale(1.08); }
+.music-btn.playing{ animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse{
+  0%,100%{ box-shadow:0 8px 20px rgba(150,120,160,0.3); }
+  50%{ box-shadow:0 8px 26px rgba(230,160,170,0.55); }
+}
+
+/* ======================================================
+   COUNTDOWN (Page 1)
+   ====================================================== */
+.countdown{
+  display:flex;
+  gap:16px;
+  margin-top:2rem;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.cd-box{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px 18px;
+  min-width:78px;
+  text-align:center;
+  box-shadow:0 8px 22px rgba(150,120,160,0.18);
+}
+.cd-box .num{
+  font-size:clamp(24px, 5vw, 34px);
+  font-weight:700;
+  color:var(--rose);
+  font-family:'Poppins', sans-serif;
+}
+.cd-box .lbl{
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-top:4px;
+}
+
+/* ======================================================
+   HANGING PHOTOS — bigger frames as requested
+   ====================================================== */
+.hang-wrap{
+  display:flex;
+  justify-content:center;
+  gap:50px;
+  flex-wrap:wrap;
+  margin-top:3rem;
+}
+.hang-photo{
+  position:relative;
+  transform-origin:top center;
+  animation:sway 4.5s ease-in-out infinite;
+}
+.hang-photo:nth-child(odd){ animation-delay:0.3s; }
+.hang-photo::before{
+  content:'';
+  position:absolute;
+  top:-30px; left:50%;
+  width:2px; height:30px;
+  background:var(--ink-soft);
+  opacity:0.5;
+}
+.hang-photo .pin{
+  position:absolute;
+  top:-8px; left:50%;
+  transform:translateX(-50%);
+  width:14px; height:14px;
+  border-radius:50%;
+  background:var(--rose);
+  box-shadow:0 1px 4px rgba(0,0,0,0.25);
+}
+.hang-photo .frame{
+  background:var(--card);
+  padding:14px 14px 20px;
+  border-radius:12px;
+  box-shadow:0 14px 30px rgba(150,120,160,0.25);
+  width:260px;
+}
+.hang-photo img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:8px;
+  display:block;
+  background:var(--lavender-light);
+}
+.hang-photo .cap{
+  font-size:13.5px;
+  margin-top:10px;
+  color:var(--ink-soft);
+  text-align:center;
+}
+@keyframes sway{
+  0%,100%{ transform:rotate(-2.5deg); }
+  50%{ transform:rotate(2.5deg); }
+}
+@media (max-width:680px){
+  .hang-photo .frame{ width:220px; }
+  .hang-photo img{ height:200px; }
+}
+
+/* ======================================================
+   STORY TEXT / TYPEWRITER (Page 2)
+   ====================================================== */
+.story-text{
+  max-width:640px;
+  margin:0 auto;
+  text-align:left;
+}
+.typewriter-line{
+  font-size:clamp(16px, 2.2vw, 19px);
+  line-height:1.85;
+  margin-bottom:1.1rem;
+  min-height:1.85em;
+}
+.typewriter-line .cursor{
+  display:inline-block;
+  width:2px;
+  background:var(--rose);
+  margin-left:2px;
+  animation:blink 0.8s steps(1) infinite;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+
+/* ======================================================
+   CLICKABLE MEMORY HEARTS (Page 3)
+   ====================================================== */
+.memory-zone{
+  position:relative;
+  max-width:680px;
+  margin:2.5rem auto 0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:30px;
+  justify-content:center;
+}
+.memory-heart{
+  font-size:40px;
+  cursor:pointer;
+  background:none;
+  border:none;
+  filter:drop-shadow(0 4px 10px rgba(230,140,160,0.35));
+  transition:transform 0.25s ease;
+  animation:heartbeat 2.4s ease-in-out infinite;
+}
+.memory-heart:hover{ transform:scale(1.18); }
+@keyframes heartbeat{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.08); }
+}
+.memory-popup{
+  position:fixed;
+  bottom:0; left:0; right:0;
+  background:var(--card);
+  padding:26px 22px 32px;
+  border-radius:24px 24px 0 0;
+  box-shadow:0 -10px 30px rgba(0,0,0,0.15);
+  transform:translateY(110%);
+  transition:transform 0.4s ease;
+  z-index:80;
+  max-width:560px;
+  margin:0 auto;
+  text-align:center;
+}
+.memory-popup.show{ transform:translateY(0); }
+.memory-popup p{ font-size:16px; color:var(--ink); margin-bottom:14px; }
+.memory-popup button{
+  font-size:13px; font-weight:600; color:var(--rose);
+  background:none; border:none; cursor:pointer;
+}
+
+/* ======================================================
+   ABOUT HIM — interest cards w/ hover zoom photos (Page 4)
+   ====================================================== */
+.interest-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:22px;
+  justify-content:center;
+  margin-top:2.5rem;
+  max-width:760px;
+}
+.interest-card{
+  background:var(--card);
+  border-radius:18px;
+  width:230px;
+  overflow:hidden;
+  box-shadow:0 10px 24px rgba(150,120,160,0.18);
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+.interest-card:hover{ transform:translateY(-6px); box-shadow:0 16px 32px rgba(150,120,160,0.26); }
+.interest-card .img-wrap{ overflow:hidden; height:150px; }
+.interest-card img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 0.5s ease;
+  display:block;
+}
+.interest-card:hover img{ transform:scale(1.15); }
+.interest-card .info{ padding:16px 16px 20px; text-align:center; }
+.interest-card .icon{ font-size:24px; margin-bottom:6px; display:block; }
+.interest-card h3{ font-size:18px; color:var(--ink); margin-bottom:6px; }
+.interest-card p{ font-size:13.5px; color:var(--ink-soft); }
+
+/* ======================================================
+   TRIPS TIMELINE (Page 5)
+   ====================================================== */
+.timeline{
+  max-width:760px;
+  margin:2.5rem auto 0;
+  display:flex;
+  flex-direction:column;
+  gap:50px;
+}
+.timeline-item{
+  display:flex;
+  gap:24px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.timeline-item.visible{ opacity:1; transform:translateY(0); }
+.timeline-item.reverse{ flex-direction:row-reverse; }
+.timeline-photo{
+  width:280px; height:220px;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 14px 30px rgba(150,120,160,0.25);
+}
+.timeline-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.timeline-text{ max-width:300px; text-align:left; }
+.timeline-text .trip-num{
+  font-size:12px; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--rose); font-weight:700; margin-bottom:6px;
+}
+.timeline-text h3{ font-size:24px; color:var(--ink); margin-bottom:8px; }
+.timeline-text p{ font-size:15px; color:var(--ink-soft); }
+@media (max-width:680px){
+  .timeline-item, .timeline-item.reverse{ flex-direction:column; }
+  .timeline-text{ text-align:center; max-width:90%; }
+  .timeline-photo{ width:90vw; max-width:340px; }
+}
+
+/* ======================================================
+   NOW & FOREVER — letter modal (Page 6)
+   ====================================================== */
+.modal-overlay{
+  position:fixed; inset:0;
+  background:rgba(70,55,80,0.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  padding:1.5rem;
+}
+.modal-overlay.show{ display:flex; }
+.modal-box{
+  background:var(--cream);
+  border-radius:22px;
+  padding:2.4rem 2rem;
+  max-width:520px;
+  max-height:80vh;
+  overflow-y:auto;
+  text-align:left;
+  box-shadow:0 20px 50px rgba(0,0,0,0.25);
+  position:relative;
+  animation:popIn 0.4s ease;
+}
+@keyframes popIn{ from{ transform:scale(0.85); opacity:0; } to{ transform:scale(1); opacity:1; } }
+.modal-box h3{ font-size:26px; color:var(--rose); margin-bottom:1rem; text-align:center; }
+.modal-box p{ font-size:16px; line-height:1.8; margin-bottom:1rem; color:var(--ink); }
+.modal-close{
+  position:absolute; top:14px; right:18px;
+  background:none; border:none; font-size:22px; cursor:pointer; color:var(--ink-soft);
+}
+
+/* ======================================================
+   FINAL PAGE — slideshow + confetti (Page 7)
+   ====================================================== */
+.slideshow{
+  position:relative;
+  width:min(90vw, 420px);
+  height:320px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 18px 40px rgba(150,120,160,0.3);
+  margin-top:2rem;
+}
+.slideshow img{
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+.slideshow img.active{ opacity:1; }
+.confetti-piece{
+  position:fixed;
+  top:-20px;
+  width:10px; height:14px;
+  z-index:90;
+  opacity:0.9;
+  pointer-events:none;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  to{ transform:translateY(110vh) rotate(540deg); opacity:0.2; }
+}
+
+footer.site-footer{
+  text-align:center;
+  font-size:13px;
+  color:var(--ink-soft);
+  padding-top:2.5rem;
+}
+</style>
+</head>
+<body>
+
+<!-- floating hearts container, filled by JS -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- background music — replace song.mp3 with your actual file -->
+<audio id="bgMusic" loop>
+  <source src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Audio 2026-07-01 at 11.31.37 PM.mpeg" type="audio/mpeg">
+</audio>
+<button class="music-btn" id="musicBtn" title="play/pause music">🔇</button>
+
+<!-- side dot navigation -->
+<nav class="dot-nav" id="dotNav">
+  <button data-target="landing" class="active" title="Landing"></button>
+  <button data-target="story" title="How We Started"></button>
+  <button data-target="sixYears" title="6 Years of Us"></button>
+  <button data-target="aboutHim" title="About Him"></button>
+  <button data-target="trips" title="Our Trips"></button>
+  <button data-target="nowForever" title="Now & Forever"></button>
+  <button data-target="finalWish" title="Final Wish"></button>
+</nav>
+
+<!-- ============================================================
+     PAGE 1 — LANDING / COUNTDOWN
+     ============================================================ -->
+<section class="page" id="landing">
+  <div class="eyebrow">a website just for you</div>
+  <!-- EDIT: change name below -->
+  <h1 class="page-title">Happy 21st Birthday<br>Appa ❤️</h1>
+  <p class="page-sub">3rd July &middot; the day you turned this whole world a little brighter</p>
+
+  <div class="countdown" id="countdown">
+    <div class="cd-box"><div class="num" id="cd-days">00</div><div class="lbl">days</div></div>
+    <div class="cd-box"><div class="num" id="cd-hours">00</div><div class="lbl">hours</div></div>
+    <div class="cd-box"><div class="num" id="cd-mins">00</div><div class="lbl">mins</div></div>
+    <div class="cd-box"><div class="num" id="cd-secs">00</div><div class="lbl">secs</div></div>
+  </div>
+
+  <div class="hang-wrap">
+    <!-- EDIT: replace photo1.jpg / photo2.jpg with your own files -->
+    <div class="hang-photo">
+      <div class="pin"></div>
+      <div class="frame"><img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 9.53.35 PM.jpeg" alt="him"><div class="cap">my favourite person</div></div>
+    </div>
+    <div class="hang-photo">
+      <div class="pin"></div>
+      <div class="frame"><img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 9.50.13 PM.jpeg" alt="him"><div class="cap">21 looks so good on you</div></div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="goTo('story')">Our Story Starts Here</button>
+</section>
+
+<!-- ============================================================
+     PAGE 2 — HOW WE STARTED (typewriter)
+     ============================================================ -->
+<section class="page" id="story">
+  <div class="eyebrow">chapter one</div>
+  <h2 class="page-title">Class 8 to Forever</h2>
+
+  <div class="story-text" id="typewriterZone">
+    <!-- EDIT: these lines type themselves out when this page comes into view -->
+    <div class="typewriter-line" data-text="It started in school. You were in 8th standard, I was in 6th — and you told me you liked me. I said no. I wasn't ready, and honestly, I barely understood what you meant."></div>
+    <div class="typewriter-line" data-text="But you didn't disappear. You waited — three whole years — through your 9th, 10th, 11th. Quietly. Patiently. Almost annoyingly patiently, if I'm honest."></div>
+    <div class="typewriter-line" data-text="I was in 9th standard. You were in 11th. And this time, when you asked again, I said yes. That's the day our story actually began."></div>
+  </div>
+
+  <div class="hang-wrap">
+    <!-- EDIT: school-days style photos -->
+    <div class="hang-photo">
+      <div class="pin"></div>
+      <div class="frame"><img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 10.13.39 PM.jpeg" alt="school days"><div class="cap">where it started</div></div>
+    </div>
+    <div class="hang-photo">
+      <div class="pin"></div>
+      <div class="frame"><img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 11.13.47 PM.jpeg" alt="the yes"><div class="cap">Now we</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 3 — 6 YEARS OF US (clickable hearts)
+     ============================================================ -->
+<section class="page" id="sixYears">
+  <div class="eyebrow">chapter two</div>
+  <h2 class="page-title">6 Years, And Still Counting</h2>
+  <p class="page-sub" style="max-width:560px;">This is your 6th birthday since we fell in love. We've fought, we've misunderstood each other more times than I can count, and our arguments could honestly win an award for "most dramatic." But every single time, the same truth shows up — we can't live without each other.</p>
+
+  <p class="page-sub" style="margin-top:1.5rem; font-weight:600;">tap a heart to see a little memory 👇</p>
+  <div class="memory-zone">
+    <!-- EDIT: change these tiny memory captions to your own real ones -->
+    <button class="memory-heart" data-memory="I still remember the day you picked me up in the pouring rain. I called you once, and in the next moment you said, 'I'm on my way.' You came for me even in the middle of your busy day. That's when I truly understood how deeply you love me.">💜</button>
+    <button class="memory-heart" data-memory="I'll never forget the day I cut my hand for you for the first time. Even now, it makes me smile. We were so funny back then. That was also the day you slapped me for the first time">🧡</button>
+    <button class="memory-heart" data-memory="You're always my Appa. Nobody cares for me like you do. I'm so lucky to have you. Thank you for coming into my life.">💗</button>
+    <button class="memory-heart" data-memory="I know I've hurt you so many times, and it breaks my heart. I'm deeply sorry, papa. I'm changing, for us, for you. I'll spend every day making it up to you. I love you more than words can say papa.">💛</button>
+  </div>
+  <div class="memory-popup" id="memoryPopup">
+    <p id="memoryPopupText"></p>
+    <button onclick="closeMemory()">close</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 4 — ABOUT HIM (hover zoom cards)
+     ============================================================ -->
+<section class="page" id="aboutHim">
+  <div class="eyebrow">chapter three</div>
+  <h2 class="page-title">A Few Things About My Appa</h2>
+
+  <div class="interest-grid">
+    <!-- EDIT: swap photo5–photo9 with real photos of each thing -->
+<div class="interest-card">
+      <div class="img-wrap"><img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 11.15.46 PM.jpeg"alt="family"></div>
+      <div class="info"><span class="icon">🏡</span><h3>His Family</h3><p>Loves them fiercely, always puts them first.</p></div>
+    </div>
+ <div class="interest-card">
+      <div class="img-wrap"><img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-07-02 at 2.16.33 PM.jpeg" alt="us"></div>
+      <div class="info"><span class="icon">👧</span><h3>Me</h3><p>Cares for me like I'm his daughter. That's why I call him "Appa".</p></div>
+    </div>
+ <div class="interest-card">
+      <div class="img-wrap"><img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 10.43.33 PM.jpeg" alt="bike"></div>
+      <div class="info"><span class="icon">🏍️</span><h3>His MT-15</h3><p>Basically his second girlfriend. I've accepted it.</p></div>
+    </div>
+ <div class="interest-card">
+      <div class="img-wrap"><img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 10.50.20 PM.jpeg" alt="design business"></div>
+      <div class="info"><span class="icon">🎨</span><h3>His Design Page</h3><p>Built his own small business from scratch, one post at a time.</p></div>
+    </div>
+    <div class="interest-card">
+      <div class="img-wrap"><img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 10.46.15 PM.jpeg" alt="travel"></div>
+      <div class="info"><span class="icon">⛰️</span><h3>Hill Stations</h3><p>Kodaikanal has his whole heart. Mine too, now.</p></div>
+    </div>
+    <div class="interest-card">
+      <div class="img-wrap"><img src="C:\Users\ELCOT\Downloads\WhatsApp Image 2026-06-28 at 10.48.07 PM.jpeg" alt="photography"></div>
+      <div class="info"><span class="icon">📸</span><h3>Photos & Reels</h3><p>Sees angles the rest of us walk straight past.</p></div>
+    </div>
+     </div>
+</section>
+
+<!-- ============================================================
+     PAGE 5 — OUR TRIPS (timeline, slide-in on scroll)
+     ============================================================ -->
+<section class="page" id="trips">
+  <div class="eyebrow">chapter four</div>
+  <h2 class="page-title">Our Little Adventures</h2>
+
+  <div class="timeline">
+    <div class="timeline-item fade-slide">
+      <!-- EDIT: Ooty trip photo -->
+      <div class="timeline-photo"><img src="C:\Users\ELCOT\Downloads\WhatsApp Image 2026-06-28 at 10.59.21 PM.jpeg"alt="Ooty trip"></div>
+      <div class="timeline-text">
+        <div class="trip-num">trip 01</div>
+        <h3>Ooty</h3>
+        <p>Our very first trip together. Cold weather, warmer hearts, and way too many photos.</p>
+      </div>
+    </div>
+    <div class="timeline-item reverse fade-slide">
+      <!-- EDIT: Kodaikanal trip 2 photo -->
+      <div class="timeline-photo"><img src="C:\Users\ELCOT\Downloads\WhatsApp Image 2026-06-28 at 9.55.06 PM.jpeg" alt="Kodaikanal trip 2"></div>
+      <div class="timeline-text">
+        <div class="trip-num">trip 02</div>
+        <h3>Kodaikanal</h3>
+        <p>You said "let's go again," and I never say no to the hills with you.</p>
+      </div>
+    </div>
+    <div class="timeline-item fade-slide">
+      <!-- EDIT: Kodaikanal trip 3 photo / or video -->
+      <div class="timeline-photo"><img src="C:\Users\ELCOT\Downloads\WhatsApp Image 2026-06-28 at 9.55.06 PM (1).jpeg" alt="Kodaikanal trip 3"></div>
+      <div class="timeline-text">
+        <div class="trip-num">trip 03</div>
+        <h3>Kodaikanal, again</h3>
+        <p>Third time, same hills, same person — and somehow it still felt brand new.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTIONAL: a real video clip from one of your trips — replace src below -->
+   <video class="trip-video" controls width="320" style="margin-top:2.5rem; border-radius:16px;">
+        <source src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Video 2026-07-02 at 10.43.45 PM.mp4" type="video/mp4">
+       </video> -->
+</section>
+
+<!-- ============================================================
+     PAGE 6 — NOW & FOREVER (letter modal)
+     ============================================================ -->
+<section class="page" id="nowForever">
+  <div class="eyebrow">chapter five</div>
+  <h2 class="page-title">Same College, Different Dreams, One Heart</h2>
+  <p class="page-sub" style="max-width:580px;">We're both in our final year now, same college, different departments. It's not quite like those early days anymore — more misunderstandings, more fights over small things that somehow feel huge. But every single time, we end up realising the same thing: we can't be without each other.</p>
+  <p class="page-sub" style="max-width:580px; margin-top:1rem;">I have a feeling this birthday is going to change something for us. I wish for it. I pray for it.</p>
+
+  <button class="btn" onclick="openLetter()">Open My Letter To You 💌</button>
+</section>
+
+<div class="modal-overlay" id="letterModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeLetter()">&times;</button>
+    <h3>To My Appa</h3>
+    <!-- EDIT: this is the full promise/letter text -->
+    <p>I know you've been through a lot of struggles — more than you let on, more than you ever complain about. I pray that this year gives you the life you truly deserve. A great one. One where every hard thing you've carried finally gets lighter.</p>
+    <p>I am always there for you, in any situation. Your ups and your downs. Your low feels, your loud laughs, your quiet days. I am always near you.</p>
+    <p>We fight, we misunderstand each other, we're dramatic about the smallest things — but none of that has ever once made me love you less. If anything, it's just proof that this is real.</p>
+    <p>Happy 21st birthday, Papa. I love you so much da papa.</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 7 — FINAL WISH (slideshow + confetti)
+     ============================================================ -->
+<section class="page" id="finalWish">
+  <div class="eyebrow">the last page, for now</div>
+  <h2 class="page-title">Happy 21st Birthday,<br>Papa ❤️</h2>
+  <p class="page-sub" style="max-width:520px;">Here's to the boy who waited three years, the man building something of his own, and the person who has loved me like a partner and looked after me like family — all at once. I love you so much da chellow. Happy birthday da my everything.</p>
+
+  <div class="slideshow" id="slideshow">
+    <!-- EDIT: replace with your own favourite photos -->
+    <img src="C:\Users\ELCOT\Downloads\WhatsApp Image 2026-06-28 at 11.03.22 PM.jpeg" class="active" alt="slide">
+    <img src="C:\Users\ELCOT\Downloads\WhatsApp Image 2026-06-28 at 11.05.42 PM.jpeg" alt="slide">
+    <img src="C:\Users\ELCOT\Downloads\WhatsApp Image 2026-06-28 at 11.06.37 PM.jpeg"alt="slide">
+    <img src="C:\Users\ELCOT\Downloads\WhatsApp Image 2026-06-28 at 11.06.12 PM.jpeg" alt="slide">
+    <img src="C:\Users\ELCOT\Downloads\WhatsApp Image 2026-06-28 at 11.11.15 PM.jpeg" alt="slide">
+  </div>
+
+  <button class="btn" onclick="goTo('landing')">Replay Our Story</button>
+  <footer class="site-footer">made with love, just for you</footer>
+</section>
+
+<script>
+/* ============================================================
+   SMOOTH PAGE NAVIGATION
+   ============================================================ */
+function goTo(id){
+  document.getElementById(id).scrollIntoView({ behavior:'smooth' });
+}
+document.querySelectorAll('.dot-nav button').forEach(btn => {
+  btn.addEventListener('click', () => goTo(btn.dataset.target));
+});
+
+/* update active dot based on which page is in view */
+const sectionIds = ['landing','story','sixYears','aboutHim','trips','nowForever','finalWish'];
+const dotButtons = document.querySelectorAll('.dot-nav button');
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+   const idx = sectionIds.indexOf(entry.target.id);
+      dotButtons.forEach(b => b.classList.remove('active'));
+      if(dotButtons[idx]) dotButtons[idx].classList.add('active');
+    }
+  });
+}, { threshold:0.5 });
+sectionIds.forEach(id => {
+  const el = document.getElementById(id);
+  if(el) sectionObserver.observe(el);
+});
+
+/* ============================================================
+   FLOATING HEARTS BACKGROUND
+   ============================================================ */
+const heartsBg = document.getElementById('heartsBg');
+const heartSymbols = ['💜','💗','🧡','💛','♡'];
+function spawnHeart(){
+  const h = document.createElement('div');
+  h.className = 'floaty-heart';
+  h.textContent = heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (14 + Math.random()*18) + 'px';
+  const duration = 8 + Math.random()*8;
+  h.style.animationDuration = duration + 's';
+  heartsBg.appendChild(h);
+  setTimeout(() => h.remove(), duration*1000);
+}
+setInterval(spawnHeart, 700);
+for(let i=0;i<10;i++) setTimeout(spawnHeart, i*300);
+
+/* ============================================================
+   COUNTDOWN TIMER — to 3 July 2026, 00:00
+   ============================================================ */
+const targetDate = new Date('2026-07-03T00:00:00');
+function updateCountdown(){
+  const now = new Date();
+  let diff = targetDate - now;
+  if(diff < 0) diff = 0;
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff / (1000*60*60)) % 24);
+  const mins = Math.floor((diff / (1000*60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+  document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ============================================================
+   TYPEWRITER EFFECT (Page 2)
+   ============================================================ */
+let typewriterStarted = false;
+function startTypewriter(){
+  if(typewriterStarted) return;
+  typewriterStarted = true;
+  const lines = document.querySelectorAll('.typewriter-line');
+  let lineIndex = 0;
+
+  function typeLine(){
+    if(lineIndex >= lines.length) return;
+    const el = lines[lineIndex];
+    const text = el.dataset.text;
+    let charIndex = 0;
+    el.innerHTML = '<span class="cursor">&nbsp;</span>';
+    const interval = setInterval(() => {
+      charIndex++;
+      el.innerHTML = text.slice(0, charIndex) + '<span class="cursor">&nbsp;</span>';
+      if(charIndex >= text.length){
+        clearInterval(interval);
+        lineIndex++;
+        setTimeout(typeLine, 350);
+      }
+    }, 18);
+  }
+  typeLine();
+}
+const storyObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) startTypewriter();
+  });
+}, { threshold:0.4 });
+storyObserver.observe(document.getElementById('story'));
+
+/* ============================================================
+   CLICKABLE MEMORY HEARTS (Page 3)
+   ============================================================ */
+const memoryPopup = document.getElementById('memoryPopup');
+const memoryPopupText = document.getElementById('memoryPopupText');
+document.querySelectorAll('.memory-heart').forEach(btn => {
+  btn.addEventListener('click', () => {
+    memoryPopupText.textContent = btn.dataset.memory;
+    memoryPopup.classList.add('show');
+  });
+});
+function closeMemory(){ memoryPopup.classList.remove('show'); }
+
+/* ============================================================
+   LETTER MODAL (Page 6)
+   ============================================================ */
+function openLetter(){ document.getElementById('letterModal').classList.add('show'); }
+function closeLetter(){ document.getElementById('letterModal').classList.remove('show'); }
+document.getElementById('letterModal').addEventListener('click', (e) => {
+  if(e.target.id === 'letterModal') closeLetter();
+});
+
+/* ============================================================
+   TIMELINE SLIDE-IN ON SCROLL (Page 5)
+   ============================================================ */
+const timelineObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold:0.25 });
+document.querySelectorAll('.fade-slide').forEach(el => timelineObserver.observe(el));
+
+/* ============================================================
+   FINAL SLIDESHOW (Page 7)
+   ============================================================ */
+const slides = document.querySelectorAll('#slideshow img');
+let slideIndex = 0;
+setInterval(() => {
+  slides[slideIndex].classList.remove('active');
+  slideIndex = (slideIndex + 1) % slides.length;
+  slides[slideIndex].classList.add('active');
+}, 3000);
+
+/* ============================================================
+   CONFETTI ON FINAL PAGE
+   ============================================================ */
+let confettiFired = false;
+function fireConfetti(){
+  if(confettiFired) return;
+  confettiFired = true;
+  const colors = ['#cdbbe4','#f6c9a0','#f3c4cf','#f0c869','#e8a3b3'];
+  for(let i=0;i<60;i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random()*100 + 'vw';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDuration = (2.5 + Math.random()*2) + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+const confettiObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) fireConfetti();
+  });
+}, { threshold:0.5 });
+confettiObserver.observe(document.getElementById('finalWish'));
+
+/* ============================================================
+   BACKGROUND MUSIC TOGGLE
+============================================================ */
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let isPlaying = false;
+musicBtn.addEventListener('click', () => {
+  if(isPlaying){
+    bgMusic.pause();
+    musicBtn.textContent = '🔇';
+    musicBtn.classList.remove('playing');
+  } else {
+    bgMusic.play().catch(() => { /* song.mp3 not added yet — add your file to enable music */ });
+    musicBtn.textContent = '🔊';
+    musicBtn.classList.add('playing');
+  }
+  isPlaying = !isPlaying;
+});
+</script>
+</body>
+</html>

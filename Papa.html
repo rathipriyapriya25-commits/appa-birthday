@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday Appa ❤️</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+        --darkred: #A52A2A;     /* One shade lighter red */
+        --deepred: #C62828;     /* Lighter deep red */
+        --softred: #D32F2F;     /* Lighter soft red */
+        --lightred: #FFCDD2;
+        --text: #1a1a1a;
+        --white: #ffffff;
+    }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        color: var(--text);
+        overflow-x: hidden;
+        background: linear-gradient(-45deg, #A52A2A, #FFFFFF, #C62828, #FFFFFF, #922B21);
+        background-size: 400% 400%;
+        animation: gradientShift 10s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    
+    h1, h2, h3 {
+        font-family: 'Great Vibes', cursive;
+        font-weight: 700;
+        color: var(--darkred);
+        text-shadow: 2px 2px 6px rgba(255,255,255,0.8);
+    }
+    
+    .page {
+        min-height: 100vh;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        position: relative;
+        text-align: center;
+    }
+    
+    .page.active { display: flex; animation: fadeIn 1s ease; }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    h1 { font-size: 4rem; margin-bottom: 20px; }
+    h2 { font-size: 3.2rem; margin-bottom: 25px; }
+    p { 
+        font-size: 1.1rem; 
+        line-height: 1.8; 
+        max-width: 700px; 
+        margin: 0 auto 20px; 
+        font-family: 'Playfair Display', serif;
+        text-shadow: 1px 1px 3px rgba(255,255,255,0.7);
+    }
+    
+    .btn {
+        background: var(--darkred);
+        color: white;
+        border: 2px solid white;
+        padding: 14px 32px;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        cursor: pointer;
+        margin-top: 30px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(165, 42, 42, 0.4);
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(165, 42, 42, 0.6);
+        background: #922B21;
+    }
+    
+    /* Small button variant for end */
+    .btn-small {
+        padding: 10px 24px;
+        font-size: 0.95rem;
+        margin-top: 20px;
+    }
+    
+    .nav-dots {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 100;
+    }
+    
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.5);
+        margin: 15px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid var(--darkred);
+    }
+    
+    .dot.active { background: var(--darkred); transform: scale(1.3); }
+    
+    /* Hanging photo frame */
+    .hanging-frame {
+        position: relative;
+        display: inline-block;
+        margin: 30px 0;
+        animation: swing 3s ease-in-out infinite alternate;
+    }
+    
+    .hanging-frame::before {
+        content: '';
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        width: 2px;
+        height: 40px;
+        background: var(--darkred);
+        transform: translateX(-50%);
+    }
+    
+    .hanging-frame img {
+        width: 280px;
+        height: 350px;
+        object-fit: cover;
+        border: 12px solid white;
+        box-shadow: 0 10px 30px rgba(165,42,42,0.3);
+        border-radius: 4px;
+    }
+    
+    @keyframes swing {
+        0% { transform: rotate(-2deg); }
+        100% { transform: rotate(2deg); }
+    }
+    
+    /* Floating hearts */
+    .hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+    }
+    
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        color: rgba(165, 42, 42, 0.4);
+        animation: float 8s linear infinite;
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+    
+    /* Countdown */
+    .countdown {
+        display: flex;
+        gap: 20px;
+        margin: 30px 0;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .time-box {
+        background: rgba(255,255,255,0.95);
+        padding: 20px;
+        border-radius: 15px;
+        min-width: 80px;
+        box-shadow: 0 5px 15px rgba(165,42,42,0.2);
+        border: 2px solid var(--lightred);
+    }
+    
+    .time-box span {
+        display: block;
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--darkred);
+        font-family: 'Playfair Display', serif;
+    }
+    
+    .time-box label {
+        font-size: 0.9rem;
+        color: var(--text);
+    }
+    
+    /* Memory hearts */
+    .memory-grid {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 30px 0;
+    }
+    
+    .memory-heart {
+        font-size: 2.5rem;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        filter: drop-shadow(0 3px 6px rgba(165,42,42,0.2));
+    }
+    
+    .memory-heart:hover { transform: scale(1.3); }
+    
+    .memory-text {
+        display: none;
+        background: white;
+        padding: 15px 20px;
+        border-radius: 15px;
+        margin-top: 20px;
+        box-shadow: 0 5px 15px rgba(165,42,42,0.2);
+        max-width: 500px;
+        border: 2px solid var(--lightred);
+        font-family: 'Playfair Display', serif;
+    }
+    
+    /* Things he loves grid - FIXED SPACING */
+    .love-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        max-width: 1000px;
+        margin: 30px auto;
+        align-items: start; /* Fixes extra space issue */
+    }
+    
+    .love-card {
+        background: var(--white);
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(165,42,42,0.15);
+        transition: transform 0.3s ease;
+        overflow: hidden;
+        padding: 0;
+        border: 2px solid var(--lightred);
+        display: flex;
+        flex-direction: column;
+        height: 100%; /* Makes cards equal height */
+    }
+    
+    .love-card:hover { transform: translateY(-8px); box-shadow: 0 8px 25px rgba(165,42,42,0.25); }
+    
+    .love-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+    }
+    
+    .card-body {
+        padding: 20px 25px 25px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .love-card .icon { 
+        font-size: 1.8rem; 
+        margin-bottom: 8px; 
+    }
+    
+    .love-card h3 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: var(--darkred);
+    }
+    
+    .love-card p {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin: 0;
+        color: var(--text);
+        font-family: 'Playfair Display', serif;
+    }
+    
+    /* Center button container for last page */
+    .center-btn-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    
+    /* Timeline */
+    .timeline {
+        max-width: 700px;
+        margin: 30px auto;
+        text-align: left;
+    }
+    
+    .timeline-item {
+        background: rgba(255,255,255,0.95);
+        padding: 20px;
+        border-radius: 15px;
+        margin: 20px 0;
+        border-left: 4px solid var(--darkred);
+        box-shadow: 0 3px 10px rgba(165,42,42,0.15);
+        font-family: 'Playfair Display', serif;
+    }
+    
+    /* Music button */
+    .music-toggle {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--darkred);
+        color: white;
+        border: 2px solid white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 100;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        z-index: 200;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .modal-content {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 600px;
+        width: 90%;
+        text-align: left;
+        position: relative;
+        animation: popIn 0.4s ease;
+        border: 3px solid var(--darkred);
+    }
+    
+    @keyframes popIn {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    
+    .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: var(--darkred);
+    }
+    
+    .modal-content h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+    
+    .modal-content p {
+        font-family: 'Playfair Display', serif;
+        text-shadow: none;
+    }
+    
+    /* Typewriter */
+    .typewriter {
+        border-right: 3px solid var(--darkred);
+        white-space: pre-wrap;
+        overflow: hidden;
+        margin: 0 auto;
+        font-family: 'Playfair Display', serif;
+    }
+    
+    @media (max-width: 768px) {
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.5rem; }
+        .hanging-frame img { width: 220px; height: 280px; }
+        .nav-dots { display: none; }
+        .love-img { height: 160px; }
+        .love-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<button class="music-toggle" id="musicBtn">🎵</button>
+<audio id="bgMusic" loop>
+    <source src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\thinkofyou.mp3.mpeg" type="audio/mpeg">
+</audio><div class="nav-dots" id="navDots"></div>
+
+<!-- Page 1: Landing -->
+<section class="page active" id="page1">
+    <h1>Happy 21st Birthday Appa ❤️</h1>
+    <div class="countdown" id="countdown">
+        <div class="time-box"><span id="days">00</span><label>Days</label></div>
+        <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+        <div class="time-box"><span id="minutes">00</span><label>Minutes</label></div>
+        <div class="time-box"><span id="seconds">00</span><label>Seconds</label></div>
+    </div>
+    <div class="hanging-frame">
+        <img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 9.50.13 PM.jpeg" alt="Birthday boy">
+    </div>
+    <p style="font-size: 23px;">You are my heart, my home, my forever. Every heartbeat whispers your name.</p>
+    <button class="btn" onclick="goToPage(2)">Our Story Starts Here</button>
+</section>
+
+<!-- Page 2: How We Started -->
+<section class="page" id="page2">
+    <h2>Class 8 to Forever</h2>
+    <div class="hanging-frame">
+        <img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-30 at 10.43.23 PM.jpeg" alt="School memories">
+    </div>
+    <p class="typewriter" id="story1"></p>
+    <button class="btn" onclick="goToPage(3)">Next Chapter</button>
+</section>
+
+<!-- Page 3: 6 Years -->
+<section class="page" id="page3">
+    <h2>6 Years, And Still Counting</h2>
+    <p style="font-size: 25px;">This is your 6th birthday since we fell in love. We've had storms and sunshine, fights and forgiveness, but my soul still chooses you every single day.</p>
+    <p>Click the hearts to unlock our little secrets 💕</p>
+    <div class="memory-grid">
+        <div class="memory-heart" onclick="showMemory('That day you picked me up in pouring rain. I called once and you came running. That’s when I knew your love is my safe place.')">💖</div>
+        <div class="memory-heart" onclick="showMemory('First time I cut my hand for you — that day is burned in my mind. I smile thinking how silly we were. Also the day you slapped me for the first time 😅')">💝</div>
+        <div class="memory-heart" onclick="showMemory('Every misunderstanding ends with us holding on tighter. We can’t live without each other, and I wouldn’t want to.')">💗</div>
+    </div>
+    <div class="memory-text" id="memoryText"></div>
+    <button class="btn" onclick="goToPage(4)">What You Love</button>
+</section>
+
+<!-- Page 4: Things He Loves - FIXED -->
+<section class="page" id="page4">
+    <h2>A Few Things About My Appa</h2>
+    <div class="love-grid">
+<div class="love-card">
+            <img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-07-01 at 11.48.23 PM.jpeg" alt="His Family" class="love-img">
+            <div class="card-body">
+                <div class="icon">👨‍👩‍👧‍👦</div>
+                <h3>His Family</h3>
+                <p style="font-size: 20px;">Loves them fiercely, always puts them first.</p>
+            </div>
+        </div>
+<div class="love-card">
+            <img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-07-02 at 2.16.33 PM.jpeg" alt="Me" class="love-img">
+            <div class="card-body">
+                <div class="icon">👧</div>
+                <h3>Me</h3>
+                <p style="font-size: 20px;">Cares for me like I'm his daughter. So i see him as a father.</p>
+            </div>
+        </div>
+<div class="love-card">
+            <img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 10.43.33 PM.jpeg" alt="His MT-15" class="love-img">
+            <div class="card-body">
+                <div class="icon">🏍️</div>
+                <h3>His MT-15</h3>
+                <p style="font-size: 20px;">His bike was his dream come true, and he takes really good care of it</p>
+            </div>
+        </div>
+  <div class="love-card">
+            <img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-06-28 at 10.50.20 PM.jpeg" alt="His Design Page" class="love-img">
+            <div class="card-body">
+                <div class="icon">🎨</div>
+                <h3>His Design Page</h3>
+                <p style="font-size: 20px;">Built his own small business from scratch. So proud.</p>
+            </div>
+        </div>
+
+        <div class="love-card">
+            <img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-07-01 at 8.58.15 PM.jpeg" alt="Hill Stations" class="love-img">
+            <div class="card-body">
+                <div class="icon">⛰️</div>
+                <h3>Hill Stations</h3>
+                <p style="font-size: 20px;">Kodaikanal has his whole heart. Mine too, now.</p>
+            </div>
+        </div>
+        <div class="love-card">
+            <img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-07-01 at 8.46.26 PM (1).jpeg" alt="Photos & Reels" class="love-img">
+            <div class="card-body">
+                <div class="icon">📸</div>
+                <h3>Photos & Reels</h3>
+                <p style="font-size: 20px;">Sees angles the rest of us walk straight past.</p>
+            </div>
+        </div>
+                  </div>
+    <!-- SMALL CENTERED BUTTON AT END -->
+    <div class="center-btn-container">
+        <button class="btn btn-small" onclick="goToPage(5)">Now & Forever</button>
+    </div>
+</section>
+
+<!-- Page 5: Now & Forever -->
+<section class="page" id="page5">
+    <h2>Same College, Different Dreams, One Heart</h2>
+    <p>Final year, different departments, but same love. Lately we’ve had misunderstandings and fights, but every night I realize — I can’t live without you. I pray this birthday changes everything for you, Appa.</p>
+    <p>You’ve had so many struggles, but your heart is gold. And I promise you this...</p>
+    <button class="btn" onclick="openLetter()">Read My Promise 💌</button>
+    <button class="btn" onclick="goToPage(6)" style="background:#922B21; margin-left:10px;">Final Wish</button>
+</section>
+
+<!-- Page 6: Final -->
+<section class="page" id="page6">
+    <h1>Happy 21st Birthday, Papa ❤️</h1>
+    <div class="hanging-frame">
+        <img src="C:\Users\ELCOT\OneDrive\Documents\appa-birthday\WhatsApp Image 2026-07-01 at 9.46.20 PM.jpeg" alt="Us together">
+    </div>
+    <p>May your 21st year bring you all the happiness you’ve given me. May your design business soar, may Kodaikanal trips never end, and may you always know you’re loved beyond words.</p>
+    <p>You are my today and all of my tomorrows.</p>
+    <button class="btn" onclick="launchConfetti()">Celebrate! 🎉</button>
+    <button class="btn" onclick="goToPage(1)" style="background:#922B21; margin-left:10px;">Replay Our Story</button>
+</section>
+
+<!-- Letter Modal -->
+<div class="modal" id="letterModal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeLetter()">&times;</span>
+        <h2>My Promise To You, Appa</h2>
+        <p>I am always there for you in any situation — your ups and downs, your low feels, your brightest wins.</p>
+        <p>When the world feels heavy, my shoulder is yours. When you doubt yourself, I’ll be your biggest believer.</p>
+        <p>You care for me like a daughter, and I look up to you like my father, my protector, my home.</p>
+        <p>I love you so much. More than yesterday, less than tomorrow.</p>
+        <p style="text-align:right; margin-top:30px; font-family:'Great Vibes',cursive; font-size:1.8rem;">— Yours forever 💕</p>
+    </div>
+</div>
+
+<script>
+    // Navigation
+    let currentPage = 1;
+    const totalPages = 6;
+    
+    function createNavDots() {
+        const nav = document.getElementById('navDots');
+        for(let i = 1; i <= totalPages; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (i === 1 ? ' active' : '');
+            dot.onclick = () => goToPage(i);
+            nav.appendChild(dot);
+        }
+    }
+    
+    function goToPage(num) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + num).classList.add('active');
+        document.querySelectorAll('.dot').forEach((d, i) => {
+            d.classList.toggle('active', i + 1 === num);
+        });
+        currentPage = num;
+        window.scrollTo(0, 0);
+        if(num === 2) typeWriter();
+    }
+    
+    // Countdown - Set to July 3, 2026 00:00. Change year if needed
+    function updateCountdown() {
+        const target = new Date('2026-07-03T00:00:00').getTime();
+        const now = new Date().getTime();
+        const diff = target - now;
+        
+        if(diff > 0) {
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000);
+        } else {
+            document.getElementById('countdown').innerHTML = '<h2>It\'s Today! Happy Birthday Appa! 🎂</h2>';
+        }
+    }
+    
+    // Floating hearts
+    function createHearts() {
+        const container = document.getElementById('hearts');
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }, 300);
+    }
+    
+  // Typewriter effect
+    function typeWriter() {
+        const text = `He proposed in 8th std when I was in 6th. I said no. My heart wasn't ready, but his was so sure.\n\nAfter 3 years he waited — patiently, loyally — and proposed again when I was 9th and he was 11th.\n\nThis time, I said yes. And my world became warmer, safer, more alive. That 'yes' was the best decision of my life.`;
+        let i = 0;
+        const el = document.getElementById('story1');
+        el.textContent = '';
+        function typing() {
+            if(i < text.length) {
+                el.textContent += text.charAt(i);
+                i++;
+                setTimeout(typing, 30);
+            }
+        }
+        typing();
+    }
+    
+    // Memory hearts
+    function showMemory(text) {
+        const box = document.getElementById('memoryText');
+        box.textContent = text;
+        box.style.display = 'block';
+    }
+    
+    // Letter modal
+    function openLetter() {
+        document.getElementById('letterModal').style.display = 'flex';
+    }
+    
+    function closeLetter() {
+        document.getElementById('letterModal').style.display = 'none';
+    }
+    
+    // Music toggle
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let isPlaying = false;
+    
+    musicBtn.onclick = () => {
+        if(isPlaying) {
+            music.pause();
+            musicBtn.textContent = '🎵';
+        } else {
+            music.play().catch(e => console.log('Add song.mp3 to enable music'));
+            musicBtn.textContent = '🔇';
+        }
+        isPlaying = !isPlaying; 
+    };
+    
+    // Confetti
+    function launchConfetti() {
+        for(let i = 0; i < 100; i++) {
+            const conf = document.createElement('div');
+            conf.style.position = 'fixed';
+            conf.style.left = Math.random() * 100 + '%';
+            conf.style.top = '-10px';
+            conf.style.width = '10px';
+            conf.style.height = '10px';
+            conf.style.background = ['#A52A2A','#C62828','#FFFFFF','#FFCDD2'][Math.floor(Math.random()*4)];
+            conf.style.transform = `rotate(${Math.random()*360}deg)`;
+            conf.style.zIndex = '1000';
+            conf.style.animation = `fall ${Math.random()*2+3}s linear`;
+            document.body.appendChild(conf);
+            setTimeout(() => conf.remove(), 5000);
+        }
+    }
+    
+    const style = document.createElement('style');
+    style.textContent = `@keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }`;
+    document.head.appendChild(style);
+    
+    // Init
+    createNavDots();
+    createHearts();
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    
+    // Close modal on outside click
+    window.onclick = (e) => {
+        if(e.target.className === 'modal') closeLetter();
+    }
+</script>
+
+</body>
+</html>
